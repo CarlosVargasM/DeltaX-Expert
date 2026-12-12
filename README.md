@@ -10,3 +10,6 @@ La ficha JSON de trazabilidad registra país, referencia y fecha de fuente decla
 ## Precios publicados WFP/HDX
 
 La interfaz consulta metadatos públicos de paquetes nacionales CKAN WFP Food Prices, localiza recursos CSV y permite consultar un recurso de hasta 25 MB, conservando mercado, producto, fecha, unidad, moneda, tipo y calificación del precio. Exporta resultados con referencia del recurso. No mezcla precios de distintas unidades o monedas ni los presenta como ventas o precios de compra garantizados. No se ha confirmado disponibilidad de los paquetes en los tres países ni conectividad CORS. Si la fuente no responde, se informa error sin rellenar datos. Fuente: https://hdx-hapi.readthedocs.io/en/latest/data_usage_guides/food_security_nutrition_and_poverty/. Pruebas controladas: `node --test tests/hdx-prices.test.mjs`. Pendiente ejecutar pruebas y verificar recursos reales.
+
+## Referencias institucionales
+[Metodología, trazabilidad y límites](methodology.md).

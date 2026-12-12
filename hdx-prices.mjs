@@ -24,7 +24,12 @@ export function priceRows(records,countryIso){
  const price=Number(r.price);if(!Number.isFinite(price)||price<0)continue;
  const k=JSON.stringify([r.market_id||r.market,r.admin1,r.admin2,r.commodity,r.unit,r.currency,r.pricetype,r.priceflag,r.date]);
  if(seen.has(k))throw Error('Registro de precio duplicado: '+r.market+' '+r.date);
- seen.add(k);rows.push({date:r.date,market:r.market,admin1:r.admin1??'',admin2:r.admin2??'',commodity:r.commodity,unit:r.unit,currency:r.currency,priceType:r.pricetype,priceFlag:r.priceflag,price});
+ seen.add(k);const coordinate=(value,limit)=>value!=null&&String(value).trim()!==''&&Number.isFinite(Number(value))&&Math.abs(Number(value))<=limit?Number(value):null;const lat=coordinate(r.latitude,90),lon=coordinate(r.longitude,180);rows.push({date:r.date,market:r.market,marketId:JSON.stringify([r.market_id||r.market,r.admin1??'',r.admin2??'']),admin1:r.admin1??'',admin2:r.admin2??'',lat,lon,commodity:r.commodity,unit:r.unit,currency:r.currency,priceType:r.pricetype,priceFlag:r.priceflag,price});
  }
  return rows;
 }
+
+export function previousMonth(month){if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))return null;const [y,m]=month.split('-').map(Number);return m===1?(y-1)+'-12':y+'-'+String(m-1).padStart(2,'0')}
+export function monthlyChange(current,prior){return Number.isFinite(current)&&Number.isFinite(prior)&&prior>0?100*(current/prior-1):null}
+export function comparableKey(r){return JSON.stringify([r.commodity,r.unit,r.currency,r.priceType,r.priceFlag])}
+export function median(values){const a=values.filter(Number.isFinite).sort((a,b)=>a-b);return a.length?(a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2:null}
