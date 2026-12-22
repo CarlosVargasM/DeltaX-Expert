@@ -28,7 +28,13 @@ def extract(path):
         finally: w.close()
     if ext==".pptx":
         from pptx import Presentation
-        return "\n".join(sh.text for slide in Presentation(p).slides for sh in slide.shapes if sh.has_text_frame)
+        parts=[]
+        for slide in Presentation(p).slides:
+            for sh in slide.shapes:
+                if sh.has_text_frame: parts.append(sh.text)
+                if sh.has_table:
+                    parts.extend(" | ".join(c.text for c in row.cells) for row in sh.table.rows)
+        return "\n".join(parts)
     if ext==".csv":
         with p.open(encoding="utf-8-sig",newline="") as f: return "\n".join(" | ".join(r) for r in csv.reader(f))
     if ext==".txt": return p.read_text(encoding="utf-8-sig")
