@@ -1,0 +1,170 @@
+# DeltaX-Expert — Plan de implementación
+
+22 de diciembre de 2026. Aplicación independiente Windows para Teams, Zoom y Google Meet, con o sin Translator. Escucha, comprensión, investigación y generación de respuestas y documentos. Arquitectura candidata: C#/.NET, WASAPI, OpenAI Realtime, RAG, búsqueda web, GitHub Actions. Validar compatibilidad antes de adoptar. Android, web y clonación de voz excluidos.
+
+Estado inicial: plan definido; evidencias completas de Translator pendientes de recuperar. No se declara ninguna prueba aprobada sin evidencia.
+
+## Etapa 1. Preparación
+
+| N.º | Tarea | Acción |
+|---|---|---|
+| 1 | Inventariar archivos MarketAccess | Conservar |
+| 2 | Separar código histórico | Ejecutar |
+| 3 | Recuperar matriz de pruebas Translator | Revisar |
+| 4 | Identificar componentes aprobados | Revisar |
+| 5 | Identificar dependencias y librerías | Revisar |
+| 6 | Definir arquitectura independiente | Ejecutar |
+| 7 | Configurar estructura repositorio | Ejecutar |
+| 8 | Adaptar GitHub Actions | Adaptar |
+
+## Etapa 2. Audio y escucha
+
+| N.º | Tarea | Acción |
+|---|---|---|
+| 9 | Captura audio Windows | Reutilizar |
+| 10 | Captura micrófono | Reutilizar |
+| 11 | Captura Teams | Revisar |
+| 12 | Captura Zoom | Revisar |
+| 13 | Captura Google Meet | Revisar |
+| 14 | Cancelación eco | Reutilizar |
+| 15 | Separación audio propio y participantes | Adaptar |
+| 16 | Transcripción continua | Adaptar |
+| 17 | Identificación interlocutores cuando sea posible | Implementar |
+| 18 | Inicio pausa y fin escucha | Implementar |
+| 19 | Excluir audio ajeno | Implementar |
+
+## Etapa 3. Inteligencia artificial
+
+| N.º | Tarea | Acción |
+|---|---|---|
+| 20 | Conexión OpenAI | Reutilizar |
+| 21 | Gestión segura credenciales | Reutilizar |
+| 22 | Comprensión continua | Implementar |
+| 23 | Identificación preguntas | Implementar |
+| 24 | Identificación temas | Implementar |
+| 25 | Detección solicitudes información | Implementar |
+| 26 | Respuestas automáticas sugeridas | Implementar |
+| 27 | Respuestas bajo solicitud | Implementar |
+| 28 | Evaluación pertinencia | Implementar |
+| 29 | Identificar información insuficiente | Implementar |
+| 30 | Respuestas español e inglés | Adaptar |
+
+## Etapa 4. Contexto
+
+| N.º | Tarea | Acción |
+|---|---|---|
+| 31 | Perfiles reuniones | Implementar |
+| 32 | Cargar contexto previo | Implementar |
+| 33 | Importar PDF | Implementar |
+| 34 | Importar Word | Implementar |
+| 35 | Importar Excel | Implementar |
+| 36 | Importar PowerPoint | Implementar |
+| 37 | Importar texto y CSV | Implementar |
+| 38 | Conectar Drive | Implementar |
+| 39 | Conectar Gmail | Implementar |
+| 40 | Conectar GitHub | Implementar |
+| 41 | Indexar documentación | Implementar |
+| 42 | Búsqueda semántica | Implementar |
+| 43 | Recuperar conversaciones anteriores | Implementar |
+| 44 | Actualizar contexto durante reunión | Implementar |
+| 45 | Identificar fuentes y referencias | Implementar |
+
+## Etapa 5. Investigación
+
+| N.º | Tarea | Acción |
+|---|---|---|
+| 46 | Búsqueda Internet | Implementar |
+| 47 | Consultar fuentes oficiales | Implementar |
+| 48 | Priorizar fuentes confiables | Implementar |
+| 49 | Verificación cruzada | Implementar |
+| 50 | Identificar información desactualizada | Implementar |
+| 51 | Contrastar contexto y fuentes externas | Implementar |
+| 52 | Respuestas con referencias | Implementar |
+
+## Etapa 6. Resultados
+
+| N.º | Tarea | Acción |
+|---|---|---|
+| 53 | Cuadros | Implementar |
+| 54 | Cuadros comparativos | Implementar |
+| 55 | Gráficos | Implementar |
+| 56 | Indicadores | Implementar |
+| 57 | Cálculos | Implementar |
+| 58 | Word | Implementar |
+| 59 | Excel | Implementar |
+| 60 | PowerPoint | Implementar |
+| 61 | PDF | Implementar |
+| 62 | Copiar y exportar | Implementar |
+| 63 | Compartir previa autorización | Implementar |
+
+## Etapa 7. Interfaz Windows
+
+| N.º | Tarea | Acción |
+|---|---|---|
+| 64 | Identidad visual DeltaX | Reutilizar |
+| 65 | Pantalla principal | Implementar |
+| 66 | Ventana flotante | Implementar |
+| 67 | Panel transcripción | Implementar |
+| 68 | Panel respuestas | Implementar |
+| 69 | Canal privado escrito | Implementar |
+| 70 | Canal privado voz | Implementar |
+| 71 | Panel cuadros y gráficos | Implementar |
+| 72 | Panel fuentes | Implementar |
+| 73 | Indicadores procesamiento | Adaptar |
+| 74 | Configuración reuniones y contexto | Implementar |
+| 75 | Protección exposición involuntaria al compartir pantalla | Implementar |
+
+## Etapa 8. Gestión reuniones
+
+| N.º | Tarea | Acción |
+|---|---|---|
+| 76 | Identificar acuerdos | Implementar |
+| 77 | Identificar compromisos | Implementar |
+| 78 | Identificar responsables y plazos | Implementar |
+| 79 | Resumen ejecutivo | Implementar |
+| 80 | Historial reuniones | Implementar |
+| 81 | Recuperar antecedentes para futuras reuniones | Implementar |
+
+## Etapa 9. Seguridad y rendimiento
+
+| N.º | Tarea | Acción |
+|---|---|---|
+| 82 | Protección credenciales | Adaptar |
+| 83 | Protección documentación confidencial | Implementar |
+| 84 | Permisos y consentimiento captura | Implementar |
+| 85 | Control consumo API | Adaptar |
+| 86 | Medición latencia | Validar |
+| 87 | Recuperación interrupciones | Adaptar |
+| 88 | Control memoria y recursos | Validar |
+| 89 | Prevenir respuestas sin respaldo | Validar |
+| 90 | Eliminar procesamiento duplicado Translator | Validar |
+
+## Etapa 10. Validación y entrega
+
+| N.º | Tarea | Acción |
+|---|---|---|
+| 91 | Prueba Teams | Validar |
+| 92 | Prueba Zoom | Validar |
+| 93 | Prueba Meet | Validar |
+| 94 | Prueba documentación previa | Validar |
+| 95 | Prueba investigación tiempo real | Validar |
+| 96 | Prueba cuadros y gráficos | Validar |
+| 97 | Prueba documentos | Validar |
+| 98 | Prueba independiente sin Translator | Validar |
+| 99 | Prueba simultánea Translator | Validar |
+| 100 | Compilación Windows | Ejecutar |
+| 101 | Instalador | Ejecutar |
+| 102 | Validación Windows real | Validar |
+| 103 | Entrega funcional | Entregar |
+
+## Reglas
+- Ejecutar secuencialmente y en paralelo cuando sean independientes.
+- No repetir desarrollos ni pruebas aprobadas para el mismo componente, versión y condiciones; recuperar evidencias y validar solo cambios o regresiones necesarias.
+- Conservar avances e historial MarketAccess.
+- Diagnosticar, corregir y validar errores; registrar bloqueos y continuar tareas independientes.
+- Actualizar código, evidencias y estado en GitHub.
+- No ampliar alcance sin autorización ni emitir informes intermedios innecesarios.
+- No considerar simulaciones como validación real.
+- No modificar Translator sin necesidad justificada.
+
+Siguiente tarea: 1. Inventario y conservación del contenido heredado.
