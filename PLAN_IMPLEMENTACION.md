@@ -12,10 +12,10 @@ Estado inicial: plan definido; evidencias completas de Translator pendientes de 
 | 2 | Separar código histórico | Cubierto por paso 1: historial Git conservado |
 | 3 | Recuperar matriz de pruebas Translator | Revisar |
 | 4 | Identificar componentes aprobados | Revisar |
-| 5 | Identificar dependencias y librerías | Revisar |
-| 6 | Definir arquitectura independiente | Ejecutar |
-| 7 | Configurar estructura repositorio | Ejecutar |
-| 8 | Adaptar GitHub Actions | Adaptar |
+| 5 | Identificar dependencias y librerías | Implementación inicial; validación pendiente |
+| 6 | Definir arquitectura independiente | Implementación inicial; validación pendiente |
+| 7 | Configurar estructura repositorio | Implementación inicial; validación pendiente |
+| 8 | Adaptar GitHub Actions | Implementación inicial; validación pendiente |
 
 ## Etapa 2. Audio y escucha
 
@@ -53,13 +53,13 @@ Estado inicial: plan definido; evidencias completas de Translator pendientes de 
 
 | N.º | Tarea | Acción |
 |---|---|---|
-| 31 | Perfiles reuniones | Implementar |
-| 32 | Cargar contexto previo | Implementar |
-| 33 | Importar PDF | Implementar |
-| 34 | Importar Word | Implementar |
-| 35 | Importar Excel | Implementar |
-| 36 | Importar PowerPoint | Implementar |
-| 37 | Importar texto y CSV | Implementar |
+| 31 | Perfiles reuniones | Implementación inicial; validación pendiente |
+| 32 | Cargar contexto previo | Implementación inicial; validación pendiente |
+| 33 | Importar PDF | Implementación inicial; validación pendiente |
+| 34 | Importar Word | Implementación inicial; validación pendiente |
+| 35 | Importar Excel | Implementación inicial; validación pendiente |
+| 36 | Importar PowerPoint | Implementación inicial; validación pendiente |
+| 37 | Importar texto y CSV | Implementación inicial; validación pendiente |
 | 38 | Conectar Drive | Implementar |
 | 39 | Conectar Gmail | Implementar |
 | 40 | Conectar GitHub | Implementar |
@@ -85,15 +85,15 @@ Estado inicial: plan definido; evidencias completas de Translator pendientes de 
 
 | N.º | Tarea | Acción |
 |---|---|---|
-| 53 | Cuadros | Implementar |
-| 54 | Cuadros comparativos | Implementar |
-| 55 | Gráficos | Implementar |
-| 56 | Indicadores | Implementar |
-| 57 | Cálculos | Implementar |
-| 58 | Word | Implementar |
-| 59 | Excel | Implementar |
-| 60 | PowerPoint | Implementar |
-| 61 | PDF | Implementar |
+| 53 | Cuadros | Implementación inicial; validación pendiente |
+| 54 | Cuadros comparativos | Implementación inicial; validación pendiente |
+| 55 | Gráficos | Implementación inicial; validación pendiente |
+| 56 | Indicadores | Implementación inicial; validación pendiente |
+| 57 | Cálculos | Implementación inicial; validación pendiente |
+| 58 | Word | Implementación inicial; validación pendiente |
+| 59 | Excel | Implementación inicial; validación pendiente |
+| 60 | PowerPoint | Implementación inicial; validación pendiente |
+| 61 | PDF | Implementación inicial; validación pendiente |
 | 62 | Copiar y exportar | Implementar |
 | 63 | Compartir previa autorización | Implementar |
 

@@ -1,0 +1,2 @@
+# Arquitectura
+Windows independiente: núcleo Python 3.12 para documentos y resultados; futura interfaz Windows y adaptador de audio WASAPI separado. Se elige Python para este núcleo por las bibliotecas de formatos; no sustituye ni modifica Translator. Integración por contratos de texto y datos JSON. No se ha validado compatibilidad del adaptador de audio ni licencias/versiones instaladas. Contexto local, sin envío automático a servicios externos.
