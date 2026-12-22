@@ -60,26 +60,26 @@ Estado inicial: plan definido; evidencias completas de Translator pendientes de 
 | 35 | Importar Excel | Implementación inicial; validación pendiente |
 | 36 | Importar PowerPoint | Implementación inicial; validación pendiente |
 | 37 | Importar texto y CSV | Implementación inicial; validación pendiente |
-| 38 | Conectar Drive | Implementar |
-| 39 | Conectar Gmail | Implementar |
-| 40 | Conectar GitHub | Implementar |
-| 41 | Indexar documentación | Implementar |
-| 42 | Búsqueda semántica | Implementar |
-| 43 | Recuperar conversaciones anteriores | Implementar |
+| 38 | Conectar Drive | Implementación inicial; validación pendiente |
+| 39 | Conectar Gmail | Implementación inicial; validación pendiente |
+| 40 | Conectar GitHub | Implementación inicial; validación pendiente |
+| 41 | Indexar documentación | Implementación inicial; validación pendiente |
+| 42 | Búsqueda semántica | Parcial; validación pendiente |
+| 43 | Recuperar conversaciones anteriores | Implementación inicial; validación pendiente |
 | 44 | Actualizar contexto durante reunión | Implementar |
-| 45 | Identificar fuentes y referencias | Implementar |
+| 45 | Identificar fuentes y referencias | Implementación inicial; validación pendiente |
 
 ## Etapa 5. Investigación
 
 | N.º | Tarea | Acción |
 |---|---|---|
-| 46 | Búsqueda Internet | Implementar |
-| 47 | Consultar fuentes oficiales | Implementar |
-| 48 | Priorizar fuentes confiables | Implementar |
-| 49 | Verificación cruzada | Implementar |
-| 50 | Identificar información desactualizada | Implementar |
-| 51 | Contrastar contexto y fuentes externas | Implementar |
-| 52 | Respuestas con referencias | Implementar |
+| 46 | Búsqueda Internet | Implementación inicial; validación pendiente |
+| 47 | Consultar fuentes oficiales | Implementación inicial; validación pendiente |
+| 48 | Priorizar fuentes confiables | Implementación inicial; validación pendiente |
+| 49 | Verificación cruzada | Parcial; validación pendiente |
+| 50 | Identificar información desactualizada | Implementación inicial; validación pendiente |
+| 51 | Contrastar contexto y fuentes externas | Parcial; validación pendiente |
+| 52 | Respuestas con referencias | Parcial; validación pendiente |
 
 ## Etapa 6. Resultados
 
@@ -94,8 +94,8 @@ Estado inicial: plan definido; evidencias completas de Translator pendientes de 
 | 59 | Excel | Implementación inicial; validación pendiente |
 | 60 | PowerPoint | Implementación inicial; validación pendiente |
 | 61 | PDF | Implementación inicial; validación pendiente |
-| 62 | Copiar y exportar | Implementar |
-| 63 | Compartir previa autorización | Implementar |
+| 62 | Copiar y exportar | Parcial; validación pendiente |
+| 63 | Compartir previa autorización | Parcial; validación pendiente |
 
 ## Etapa 7. Interfaz Windows
 
