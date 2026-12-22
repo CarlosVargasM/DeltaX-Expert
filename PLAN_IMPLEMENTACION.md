@@ -8,8 +8,8 @@ Estado inicial: plan definido; evidencias completas de Translator pendientes de 
 
 | N.º | Tarea | Acción |
 |---|---|---|
-| 1 | Inventariar archivos MarketAccess | Conservar |
-| 2 | Separar código histórico | Ejecutar |
+| 1 | Eliminar contenido heredado de MarketAccess | Ejecutado |
+| 2 | Separar código histórico | Cubierto por paso 1: historial Git conservado |
 | 3 | Recuperar matriz de pruebas Translator | Revisar |
 | 4 | Identificar componentes aprobados | Revisar |
 | 5 | Identificar dependencias y librerías | Revisar |
@@ -167,4 +167,4 @@ Estado inicial: plan definido; evidencias completas de Translator pendientes de 
 - No considerar simulaciones como validación real.
 - No modificar Translator sin necesidad justificada.
 
-Siguiente tarea: 1. Inventario y conservación del contenido heredado.
+Paso 1: contenido heredado eliminado de la rama main, conservando historial Git. Siguiente tarea: 3. Recuperar matriz de pruebas Translator.
