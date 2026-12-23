@@ -62,4 +62,5 @@ class ExpertSession:
         result=json.loads(raw) if isinstance(raw,str) else raw
         if not isinstance(result,dict) or any(type(result.get(k)) is not bool for k in ("relevant","supported","sufficient")) or not isinstance(result.get("reason"),str):
             raise ValueError("Invalid assessment")
-        return dict(result,ready=all(result[k] for k in ("relevant","supported","sufficient")))
+        ready=all(result[k] for k in ("relevant","supported","sufficient"))
+        return dict(result,ready=ready,warning="" if ready else "Respuesta no verificada: "+result["reason"])
