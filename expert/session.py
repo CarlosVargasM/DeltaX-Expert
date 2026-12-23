@@ -45,3 +45,9 @@ class ExpertSession:
             self._answered.add(key)
             if len(results)>=limit: break
         return results
+
+    def answer_on_demand(self,question,chunks=()):
+        """Private user-initiated response, independent of automatic detection."""
+        if not isinstance(question,str) or not question.strip():
+            raise ValueError("Question required")
+        return {"question":question.strip(),"draft":self.answer(question.strip(),chunks),"private":True}
