@@ -2,6 +2,8 @@
 Functional reference: Cheating Daddy professional profiles, no upstream code copied.
 """
 PROFILES={
+"exam":"Ayuda a estudiar, practicar y comprender preguntas; respeta las reglas de la evaluación.",
+"interview":"Prepara respuestas basadas en experiencia real y practica preguntas de entrevista.",
 "meeting":"Prioriza decisiones, antecedentes verificables y respuestas profesionales.",
 "presentation":"Explica cifras y conceptos de manera clara, ajustada al público.",
 "negotiation":"Identifica condiciones, alternativas y riesgos sin inventar ofertas.",
