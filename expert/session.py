@@ -12,6 +12,7 @@ class ExpertSession:
         self.profile=build_profile(profile,language)
         self.suggestions=Suggestions()
         self.turns=[]
+        self._answered=set()
     def append(self,speaker,text):
         if text.strip():
             self.context.append(speaker,text)
@@ -31,3 +32,16 @@ class ExpertSession:
         if not isinstance(data,dict) or not isinstance(data.get("answer"),str) or not isinstance(data.get("citations"),list) or not valid_citations(data["citations"],chunks):
             raise ValueError("Invalid answer or references")
         return data
+
+    def automatic_answers(self,chunks=(),limit=4):
+        """Generate private drafts for newly detected questions only."""
+        if type(limit) is not int or not 1<=limit<=4: raise ValueError("Invalid limit")
+        results=[]
+        for question in self.questions():
+            key=(question["turn_id"],question["question"].strip().casefold())
+            if key in self._answered: continue
+            draft=self.answer(question["question"],chunks)
+            results.append({"question":question,"draft":draft,"private":True})
+            self._answered.add(key)
+            if len(results)>=limit: break
+        return results
