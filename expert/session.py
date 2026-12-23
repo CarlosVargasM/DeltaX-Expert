@@ -41,7 +41,8 @@ class ExpertSession:
             key=(question["turn_id"],question["question"].strip().casefold())
             if key in self._answered: continue
             draft=self.answer(question["question"],chunks)
-            results.append({"question":question,"draft":draft,"private":True})
+            assessment=self.assess_answer(question["question"],draft,chunks)
+            results.append({"question":question,"draft":draft,"assessment":assessment,"private":True})
             self._answered.add(key)
             if len(results)>=limit: break
         return results
@@ -50,7 +51,9 @@ class ExpertSession:
         """Private user-initiated response, independent of automatic detection."""
         if not isinstance(question,str) or not question.strip():
             raise ValueError("Question required")
-        return {"question":question.strip(),"draft":self.answer(question.strip(),chunks),"private":True}
+        draft=self.answer(question.strip(),chunks)
+        assessment=self.assess_answer(question.strip(),draft,chunks)
+        return {"question":question.strip(),"draft":draft,"assessment":assessment,"private":True}
 
     def assess_answer(self,question,draft,chunks=()):
         """Assess relevance and evidence before displaying a draft."""
