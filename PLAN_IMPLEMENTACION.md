@@ -53,7 +53,7 @@ Estado inicial: plan definido; evidencias completas de Translator pendientes de 
 
 | N.º | Tarea | Acción |
 |---|---|---|
-| 31 | Perfiles reuniones | Implementación inicial; validación pendiente |
+| 31 | Perfiles reuniones, presentaciones, negociación, comercial, exámenes y entrevistas | Implementación inicial; validación pendiente |
 | 32 | Cargar contexto previo | Implementación inicial; validación pendiente |
 | 33 | Importar PDF | Implementación inicial; validación pendiente |
 | 34 | Importar Word | Implementación inicial; validación pendiente |
