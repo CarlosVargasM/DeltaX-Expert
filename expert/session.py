@@ -1,5 +1,5 @@
 """Connect validated components through a supplied AI provider."""
-from .meeting import MeetingContext, identify_questions
+from .meeting import MeetingContext, identify_questions, identify_requests
 from .suggestions import Suggestions
 from .assistance_profiles import build_profile
 from .rag_context import build_context, valid_citations
@@ -20,6 +20,8 @@ class ExpertSession:
         return self.context.analyze(self.provider)
     def questions(self):
         return identify_questions(self.turns,self.provider)
+    def requests(self):
+        return identify_requests(self.turns,self.provider)
     def suggest(self):
         return self.suggestions.refresh(self.provider,self.turns)
     def answer(self,question,chunks=()):
