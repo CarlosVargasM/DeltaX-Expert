@@ -1,0 +1,31 @@
+"""Connect validated components through a supplied AI provider."""
+from .meeting import MeetingContext, identify_questions
+from .suggestions import Suggestions
+from .assistance_profiles import build_profile
+from .rag_context import build_context, valid_citations
+import json
+
+class ExpertSession:
+    def __init__(self,objective,provider,profile="meeting",language="es"):
+        self.context=MeetingContext(objective)
+        self.provider=provider
+        self.profile=build_profile(profile,language)
+        self.suggestions=Suggestions()
+        self.turns=[]
+    def append(self,speaker,text):
+        if text.strip():
+            self.context.append(speaker,text)
+            self.turns.append({"speaker":speaker,"text":text})
+    def analyze(self):
+        return self.context.analyze(self.provider)
+    def questions(self):
+        return identify_questions(self.turns,self.provider)
+    def suggest(self):
+        return self.suggestions.refresh(self.provider,self.turns)
+    def answer(self,question,chunks=()):
+        evidence=build_context(chunks)
+        raw=self.provider(self.profile+" Devuelve JSON con answer y citations (lista de números de fuentes). Si faltan datos, indícalo.",{"question":question,"summary":self.context.summary,"turns":self.turns,"evidence":evidence["evidence"]})
+        data=json.loads(raw) if isinstance(raw,str) else raw
+        if not isinstance(data,dict) or not isinstance(data.get("answer"),str) or not isinstance(data.get("citations"),list) or not valid_citations(data["citations"],chunks):
+            raise ValueError("Invalid answer or references")
+        return data
