@@ -1,6 +1,7 @@
 from pathlib import Path
 from dataclasses import dataclass, field
-import csv
+import csv, json
+from html.parser import HTMLParser
 @dataclass
 class MeetingProfile:
     name: str
@@ -37,5 +38,26 @@ def extract(path):
         return "\n".join(parts)
     if ext==".csv":
         with p.open(encoding="utf-8-sig",newline="") as f: return "\n".join(" | ".join(r) for r in csv.reader(f))
-    if ext==".txt": return p.read_text(encoding="utf-8-sig")
+    if ext in {".txt", ".md", ".markdown", ".log", ".rst", ".yaml", ".yml", ".xml"}:
+        return p.read_text(encoding="utf-8-sig")
+    if ext==".json":
+        return json.dumps(json.loads(p.read_text(encoding="utf-8-sig")), ensure_ascii=False, indent=2)
+    if ext==".tsv":
+        with p.open(encoding="utf-8-sig",newline="") as f:
+            return "\n".join(" | ".join(r) for r in csv.reader(f, delimiter="\t"))
+    if ext in {".html", ".htm"}:
+        class TextParser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.parts=[]
+                self.hidden=0
+            def handle_starttag(self, tag, attrs):
+                if tag in {"script","style"}: self.hidden+=1
+            def handle_endtag(self, tag):
+                if tag in {"script","style"}: self.hidden=max(0,self.hidden-1)
+            def handle_data(self, data):
+                if not self.hidden and data.strip(): self.parts.append(data.strip())
+        parser=TextParser()
+        parser.feed(p.read_text(encoding="utf-8-sig"))
+        return "\n".join(parser.parts)
     raise ValueError("Formato no admitido: "+ext)
