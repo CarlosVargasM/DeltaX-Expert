@@ -11,12 +11,29 @@ def request(url, token=None, payload=None):
     if payload is not None: headers["Content-Type"]="application/json"
     with urlopen(Request(url,headers=headers,data=None if payload is None else json.dumps(payload).encode()),timeout=30) as r:
         return json.load(r)
+def _all_pages(url, token, params, key):
+    result = {}
+    items = []
+    seen = set()
+    while True:
+        page = request(url+"?"+urlencode(params), token)
+        items.extend(page.get(key, []))
+        result.update(page)
+        next_token = page.get("nextPageToken")
+        if not next_token:
+            result.pop("nextPageToken", None)
+            result[key] = items
+            return result
+        if next_token in seen:
+            raise RuntimeError("Repeated pagination token")
+        seen.add(next_token)
+        params["pageToken"] = next_token
 def drive(token, query=""):
     params={"fields":"nextPageToken,files(id,name,mimeType,webViewLink)","pageSize":100}
     if query: params["q"]=query
-    return request("https://www.googleapis.com/drive/v3/files?"+urlencode(params),token)
+    return _all_pages("https://www.googleapis.com/drive/v3/files",token,params,"files")
 def gmail(token, query=""):
-    return request("https://gmail.googleapis.com/gmail/v1/users/me/messages?"+urlencode({"q":query,"maxResults":100}),token)
+    return _all_pages("https://gmail.googleapis.com/gmail/v1/users/me/messages",token,{"q":query,"maxResults":100},"messages")
 def github(token, owner, repo, path=""):
     return request("https://api.github.com/repos/"+quote(owner,safe="")+"/"+quote(repo,safe="")+"/contents/"+quote(path,safe="/"),token)
 @dataclass
