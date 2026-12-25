@@ -33,9 +33,9 @@ class ExpertSession:
             raise ValueError("Invalid answer or references")
         return data
 
-    def automatic_answers(self,chunks=(),limit=4):
+    def automatic_answers(self,chunks=(),limit=None):
         """Generate private drafts for newly detected questions only."""
-        if type(limit) is not int or not 1<=limit<=4: raise ValueError("Invalid limit")
+        if limit is not None and (type(limit) is not int or limit<1): raise ValueError("Invalid limit")
         results=[]
         for question in self.questions():
             key=(question["turn_id"],question["question"].strip().casefold())
@@ -44,7 +44,7 @@ class ExpertSession:
             assessment=self.assess_answer(question["question"],draft,chunks)
             results.append({"question":question,"draft":draft,"assessment":assessment,"private":True})
             self._answered.add(key)
-            if len(results)>=limit: break
+            if limit is not None and len(results)>=limit: break
         return results
 
     def answer_on_demand(self,question,chunks=()):
