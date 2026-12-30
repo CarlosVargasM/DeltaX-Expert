@@ -1,5 +1,5 @@
 """DeltaX Expert: asistente privado para reuniones en Windows."""
-import ctypes, os, sys, threading, time
+import ctypes, os, queue, sys, threading, time
 from pathlib import Path
 from tkinter import filedialog, font as letras
 import customtkinter as ctk
@@ -35,8 +35,9 @@ def cuerpo(n=15, peso="normal"):
 class App(ctk.CTk):
     def __init__(self, audio, llaves):
         super().__init__(fg_color=MARFIL)
+        self.ordenes = queue.SimpleQueue()
         self.audio, self.llaves = audio, llaves
-        self.pa = self.reunion = self.documentos = self.comienzo = None
+        self.voces = self.pa = self.reunion = self.documentos = self.comienzo = None
         self.capturas, self.micros, self.salidas, self.tarjetas, self.archivo = [], [], [], 0, None
         self.title("DeltaX Expert")
         alto = min(820, self.winfo_screenheight() - 90)
@@ -48,15 +49,18 @@ class App(ctk.CTk):
         self.grid_rowconfigure(3, weight=1)
         self._cabecera()
         self._control()
-        self.vista = self.segmentos(self, ["Preparar", "Respuestas", "Conversación"], self.mostrar)
+        self.vista = self.segmentos(self, ["Preparar", "Respuestas", "Notas", "Conversación"], self.mostrar)
         self.vista.grid(row=2, column=0, sticky="ew", padx=16, pady=(12, 8))
         self.paneles = {"Preparar": self._preparar(), "Respuestas": self._respuestas(),
+                        "Notas": self._notas(),
                         "Conversación": self._conversacion()}
         self.vista.set("Preparar")
         self.mostrar("Preparar")
         self._pregunta()
         self.buscar_equipos()
+        self.en_hilo(self.cargar_voces, lambda r, e: setattr(self, "voces", r))
         self._reloj()
+        self._vaciar()
 
     # Piezas
     def boton(self, padre, texto, orden, principal=False, **k):
@@ -170,13 +174,45 @@ class App(ctk.CTk):
         self.vacio.pack(anchor="w", padx=10, pady=14)
         return p
 
+    def _notas(self):
+        p = self._panel()
+        self.texto_notas = self.texto(p, "Aquí aparecerán los puntos, decisiones y pendientes mientras hablan.", 15,
+                                      color=GRIS)
+        self.texto_notas.pack(anchor="w", padx=10, pady=14)
+        return p
+
+    @staticmethod
+    def cargar_voces():
+        """Reconocer voces es un extra: si el modelo no carga, Expert sigue sin él."""
+        from expert.voices import Embedder
+        return Embedder(AQUI / "voces.onnx")
+
     def _conversacion(self):
         t = ctk.CTkTextbox(self, font=cuerpo(15), text_color=TINTA, fg_color=BLANCO, wrap="word", state="disabled",
                            border_width=1, border_color=BORDE, corner_radius=18)
         t._textbox.tag_configure("quien", foreground=OCRE_TEXTO)
+        t._textbox.tag_bind("quien", "<Button-1>", self.nombrar)
+        t._textbox.tag_bind("quien", "<Enter>", lambda e: t._textbox.configure(cursor="hand2"))
+        t._textbox.tag_bind("quien", "<Leave>", lambda e: t._textbox.configure(cursor=""))
         t._textbox.configure(padx=8, pady=8)
         self.charla = t
         return t
+
+    def nombrar(self, evento):
+        """Toca un nombre de la conversación para decir quién es esa voz."""
+        etiquetas = self.charla._textbox.tag_names("@%d,%d" % (evento.x, evento.y))
+        numero = next((int(e[1:]) for e in etiquetas if e[0] in "qi" and e[1:].isdigit()), None)
+        reunion = self.reunion
+        if reunion is None or numero is None or not reunion.turns[numero]["voice"]:
+            return
+        caja = ctk.CTkInputDialog(title="Nombre", text="¿Quién es %s?" % reunion.turns[numero]["speaker"], font=cuerpo(15),
+                                  fg_color=MARFIL, text_color=TINTA, button_fg_color=VERDE, button_hover_color="#025C43",
+                                  button_text_color=BLANCO, entry_fg_color=BLANCO, entry_text_color=TINTA,
+                                  entry_border_color=BORDE)
+        caja.attributes("-topmost", True)
+        nombre = caja.get_input()
+        if nombre:
+            reunion.rename(numero, nombre)
 
     def mostrar(self, nombre):
         for n, panel in self.paneles.items():
@@ -210,7 +246,7 @@ class App(ctk.CTk):
                 r, e = trabajo(), None
             except Exception as error:
                 r, e = None, error
-            self.after(0, listo, r, e)
+            self.pasar(listo, r, e)
         threading.Thread(target=correr, daemon=True).start()
 
     def buscar_equipos(self):
@@ -303,10 +339,12 @@ class App(ctk.CTk):
         from expert.listening import Transcriber
         from expert.live import LiveMeeting
         from expert.provider import OpenAIProvider
+        from expert.voices import Voices
         return LiveMeeting(OpenAIProvider(key=clave, effort="none"), Transcriber(clave),
-                           lambda tipo, dato: self.after(0, self.evento, tipo, dato),
+                           lambda tipo, dato: self.pasar(self.evento, tipo, dato),
                            objective=" ".join(self.objetivo.get("1.0", "end").split()), profile=PERFILES[self.perfil.get()],
-                           documents=self.documentos, room_only=solo_sala)
+                           documents=self.documentos, room_only=solo_sala,
+                           voices=Voices(self.voces) if self.voces else None)
 
     def iniciar(self):
         clave = self.clave()
@@ -325,7 +363,7 @@ class App(ctk.CTk):
             fuentes = [("Sala", mic)] if solo_sala else [("Reunión", sal)] + ([("Yo", mic)] if mic else [])
             for quien, equipo in fuentes:
                 self.capturas.append(Capture(self.pa, self.audio, equipo, lambda m, q=quien: reunion.hear(q, m),
-                                             lambda nombre: self.after(0, self.perdido, nombre)))
+                                             lambda nombre: self.pasar(self.perdido, nombre)))
         except Exception:
             self.cerrar_audio()
             self.reunion = None
@@ -335,6 +373,8 @@ class App(ctk.CTk):
             if hijo is not self.vacio:
                 hijo.destroy()
         self.vacio.pack(anchor="w", padx=10, pady=14)
+        self.texto_notas.configure(text="Aquí aparecerán los puntos, decisiones y pendientes mientras hablan.",
+                                   text_color=GRIS)
         self.charla.configure(state="normal")
         self.charla.delete("1.0", "end")
         self.charla.configure(state="disabled")
@@ -412,16 +452,30 @@ class App(ctk.CTk):
         if tipo == "turn":
             self.escribir(dato)
         elif tipo == "echo":
-            self.charla.configure(state="normal")
-            self.charla._textbox.delete("q%d.first" % dato["id"], "q%d.last" % dato["id"])
-            self.charla._textbox.insert("i%d.first" % dato["id"], dato["speaker"], ("quien",))
-            self.charla.configure(state="disabled")
+            self.cambiar_nombre([dato["id"]], dato["speaker"])
+        elif tipo == "speaker":
+            self.cambiar_nombre(dato["ids"], dato["speaker"])
+        elif tipo == "notes":
+            partes = [n + "\n" + "\n".join("• " + x for x in dato[k]) for n, k in
+                      (("Puntos clave", "points"), ("Decisiones", "decisions"), ("Pendientes", "tasks")) if dato[k]]
+            if partes:
+                self.texto_notas.configure(text="\n\n".join(partes), text_color=TINTA)
         elif tipo == "answer":
             self.agregar_tarjeta(dato)
         elif tipo == "problem":
             self.decir(dato["text"], "mal" if dato["fatal"] else "aviso")
         elif tipo == "ok" and self.comienzo and self.pausado is None:
             self.decir("Escuchando")
+
+    def cambiar_nombre(self, ids, nombre):
+        t = self.charla._textbox
+        self.charla.configure(state="normal")
+        for n in ids:
+            if t.tag_ranges("q%d" % n):
+                inicio = t.index("q%d.first" % n)
+                t.delete(inicio, "q%d.last" % n)
+                t.insert(inicio, nombre, ("quien", "q%d" % n))
+        self.charla.configure(state="disabled")
 
     def escribir(self, turno):
         t = self.charla._textbox
@@ -494,6 +548,20 @@ class App(ctk.CTk):
             self.ir("Respuestas")
         self.en_hilo(lambda: reunion.ask(texto), listo)
 
+    def pasar(self, orden, *datos):
+        """Desde otros hilos: deja la orden y sigue. El audio nunca espera a la pantalla."""
+        self.ordenes.put((orden, datos))
+
+    def _vaciar(self):
+        limite = time.monotonic() + 0.05
+        while not self.ordenes.empty() and time.monotonic() < limite:
+            orden, datos = self.ordenes.get()
+            try:
+                orden(*datos)
+            except Exception:
+                self.report_callback_exception(*sys.exc_info())
+        self.after(30, self._vaciar)
+
     def _reloj(self):
         if self.comienzo:
             s = int((self.pausado or time.monotonic()) - self.comienzo)
@@ -531,6 +599,9 @@ def principal():
         with tempfile.TemporaryDirectory() as f:
             if "Prueba de guardado" not in extract(m.save(f, None)):
                 faltan.append("Word")
+        import numpy as np
+        if len(App.cargar_voces()(np.zeros(32000, np.int16))) < 100:
+            faltan.append("voces")
         import openpyxl, pptx, pypdf  # noqa: F401
         app.destroy()
         Path(os.environ["COMPROBACION"]).write_text("ok" if not faltan else "faltan: " + ",".join(faltan))

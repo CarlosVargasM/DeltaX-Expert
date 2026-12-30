@@ -117,6 +117,48 @@ class Live(unittest.TestCase):
         m=self.meeting(lambda p,d:'{"answer_es":"Son 125","citations":[],"basis":"conversation","missing":""}')
         self.assertEqual(m.ask("¿Cuántos?")["basis"],"conversation"); m.stop()
 
+class Extras(unittest.TestCase):
+    meeting=Live.meeting; until=Live.until
+    def test_answers_never_wait_for_voices_or_notes(self):
+        import threading
+        gate=threading.Event()
+        class Slow:
+            def identify(self,x): gate.wait(5); return 1
+        def provider(p,d):
+            if "previous_notes" in d: gate.wait(5); return '{"points":["x"]}'
+            return '{"questions":[{"question":"¿Cuánto cuesta?","answer_es":"Siete","citations":[]}]}'
+        m=self.meeting(provider,lambda s:"¿Cuánto cuesta el crédito?",voices=Slow())
+        note=threading.Thread(target=m.update_notes,args=(0,)); note.start()
+        t=time.time(); m.hear("Reunión",tone(1)); self.until("answer"); self.assertLess(time.time()-t,.5)
+        self.assertFalse(gate.is_set()); gate.set(); self.until("speaker"); self.until("notes"); note.join(); m.stop()
+    def test_names(self):
+        class Two:
+            def identify(self,x): return 1 if x[0]==1 else 2
+        m=self.meeting(lambda p,d:'{"questions":[]}',voices=Two())
+        for i,(who,v) in enumerate((("Reunión",1),("Reunión",2),("Reunión",1),("Yo",1))): m.add(who,"Frase número %d completamente propia %s"%(i,"abcd"[i]*20),samples=np.full(9,v))
+        self.until("speaker",3); self.assertTrue(m.rename(0,"Ana")); self.assertFalse(m.rename(3,"Yo no"))
+        m.add("Reunión","Otra intervención posterior",samples=np.full(9,1)); m.stop()
+        self.assertEqual([t["speaker"] for t in m.turns],["Ana","Persona 2","Ana","Yo","Ana"])
+    def test_notes_are_incremental_and_survive_bad_reply(self):
+        seen=[]; replies=['{"points":["A"],"decisions":[],"tasks":[]}','{}','{"points":["A","B"]}']
+        def provider(p,d):
+            if "previous_notes" not in d: return '{"questions":[]}'
+            seen.append((len(d["new_turns"]),d["previous_notes"]["points"])); return replies[len(seen)-1]
+        m=self.meeting(provider)
+        for i in range(4): m.add("Yo","Uno %d"%i)
+        self.assertTrue(m.update_notes()); self.assertFalse(m.update_notes())
+        for i in range(5): m.add("Yo","Dos %d"%i)
+        with self.assertRaises(ValueError): m.update_notes()
+        self.assertTrue(m.update_notes()); m.stop()
+        self.assertEqual(seen,[(4,[]),(5,["A"]),(5,["A"])]); self.assertEqual(m.notes["points"],["A","B"])
+    def test_voices_do_not_guess(self):
+        from expert.voices import Voices
+        a,b=np.eye(4)[0],np.eye(4)[1]
+        table={1:a,2:b,3:.4*a+.9*np.eye(4)[2]}
+        v=Voices(lambda x:table[int(x[0])])
+        def say(k,seconds): return v.identify(np.full(int(seconds*16000),k,np.int16))
+        self.assertEqual([say(1,3),say(2,1.5),say(2,3),say(1,1.5),say(3,3),say(1,.5)],[1,None,2,1,None,None])
+
 class Docs(unittest.TestCase):
     def test_documents(self):
         def transport(url,key,payload):

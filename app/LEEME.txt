@@ -10,7 +10,10 @@ EN LA REUNIÓN
 1. Entra a Meet como siempre y pulsa Iniciar en Expert.
 2. En Respuestas aparece cada pregunta con una respuesta sugerida. Solo tú la ves,
    salvo que compartas la pantalla completa: comparte solo una ventana o pestaña.
-3. Pulsa Terminar. El acta queda en Documentos, carpeta DeltaX Expert.
+3. En Notas ves los puntos, decisiones y pendientes, al día cada 45 segundos.
+4. En Conversación cada voz aparece como Persona 1, Persona 2... Pulsa el nombre
+   para escribir quién es. Las voces se comparan en tu computador y no se guardan.
+5. Pulsa Terminar. El acta queda en Documentos, carpeta DeltaX Expert.
 
 CON EL TRADUCTOR (DeltaX Reuniones) ENCENDIDO
 En "Donde oyes la reunión" elige el cable que usa Meet como altavoz, por ejemplo
