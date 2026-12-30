@@ -1,0 +1,20 @@
+DeltaX Expert - asistente privado para reuniones
+
+ANTES DE EMPEZAR
+1. Abre DeltaX-Expert, pulsa Clave y pega tu clave de OpenAI.
+2. En Preparar, escribe de qué trata la reunión y agrega tus documentos.
+3. Elige "Meet y otras" (Meet, Zoom, Teams, WhatsApp) o "Altavoz" (una llamada
+   en altavoz o una reunión en persona).
+
+EN LA REUNIÓN
+1. Entra a Meet como siempre y pulsa Iniciar en Expert.
+2. En Respuestas aparece cada pregunta con una respuesta sugerida. Solo tú la ves,
+   salvo que compartas la pantalla completa: comparte solo una ventana o pestaña.
+3. Pulsa Terminar. El acta queda en Documentos, carpeta DeltaX Expert.
+
+CON EL TRADUCTOR (DeltaX Reuniones) ENCENDIDO
+En "Donde oyes la reunión" elige el cable que usa Meet como altavoz, por ejemplo
+Hi-Fi Cable Input. Así Expert oye a las personas y no la voz traducida.
+
+Usa audífonos. Las respuestas pueden tener errores: revísalas antes de decirlas.
+Avisa a los participantes: OpenAI procesa la voz y partes de tus documentos.

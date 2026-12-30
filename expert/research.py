@@ -59,7 +59,7 @@ def history(path,query):
     for item in data: idx.add(Source(**item))
     return idx.search(query)
 def web_search(key,query):
-    return request("https://api.openai.com/v1/responses",key,{"model":"gpt-4.1","tools":[{"type":"web_search"}],"input":query})
+    return request("https://api.openai.com/v1/responses",key,{"model":"gpt-6-luna","tools":[{"type":"web_search"}],"input":query})
 def prioritize(sources,official_hosts):
     from urllib.parse import urlparse
     def official(s):
